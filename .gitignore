@@ -1,0 +1,58 @@
+# =========================
+# General
+# =========================
+.DS_Store
+Thumbs.db
+*.log
+
+# =========================
+# Visual Studio / .NET
+# =========================
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Rider
+.idea/
+
+# =========================
+# ASP.NET / Backend local data
+# =========================
+**/Data/*.json
+**/wwwroot/uploads/*
+!**/wwwroot/uploads/.gitkeep
+
+# Do not upload secrets
+**/appsettings.Development.json
+**/secrets.json
+
+# If appsettings.json contains real passwords/API keys, ignore it too:
+# **/appsettings.json
+
+# =========================
+# Angular / Node
+# =========================
+node_modules/
+dist/
+.angular/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json
+
+# =========================
+# Environment files
+# =========================
+.env
+.env.local
+.env.development
+.env.production
