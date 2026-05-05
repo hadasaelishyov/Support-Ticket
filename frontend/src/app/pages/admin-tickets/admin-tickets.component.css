@@ -1,0 +1,104 @@
+.page {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 16px;
+    font-family: Arial, sans-serif;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+  
+  .header h1 {
+    margin: 0;
+  }
+  
+  .header p {
+    margin: 6px 0 0;
+    color: #666;
+  }
+  
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: end;
+    padding: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    margin-bottom: 20px;
+  }
+  
+  label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+  }
+  
+  input,
+  select,
+  textarea {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font: inherit;
+  }
+  
+  button {
+    padding: 9px 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .table-wrapper {
+    overflow-x: auto;
+  }
+  
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+  }
+  
+  th,
+  td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    vertical-align: top;
+  }
+  
+  th {
+    background: #f6f6f6;
+    text-align: left;
+  }
+  
+  .description {
+    max-width: 260px;
+    white-space: pre-wrap;
+  }
+  
+  textarea {
+    width: 220px;
+    resize: vertical;
+  }
+  
+  .error {
+    color: #b00020;
+  }
+  
+  .success {
+    color: #1b7f3a;
+  }
+  
+  .empty {
+    padding: 24px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    color: #666;
+  }

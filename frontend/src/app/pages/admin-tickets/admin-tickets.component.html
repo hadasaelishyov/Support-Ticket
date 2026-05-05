@@ -1,0 +1,112 @@
+<div class="page">
+    <div class="header">
+      <div>
+        <h1>Admin - Tickets</h1>
+        <p>Manage support tickets, statuses and resolutions.</p>
+      </div>
+  
+      <a routerLink="/create-ticket">Create ticket</a>
+    </div>
+  
+    <div class="filters">
+      <label>
+        Status
+        <select [(ngModel)]="selectedStatus">
+          <option value="">All</option>
+          <option *ngFor="let status of statuses" [value]="status">
+            {{ status }}
+          </option>
+        </select>
+      </label>
+  
+      <label>
+        Search
+        <input
+          type="text"
+          [(ngModel)]="searchText"
+          placeholder="Search by name or description"
+        />
+      </label>
+  
+      <button type="button" (click)="loadTickets()">Search</button>
+      <button type="button" (click)="clearFilters()">Clear</button>
+    </div>
+  
+    <p *ngIf="isLoading">Loading...</p>
+  
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+  
+    <p class="success" *ngIf="successMessage">
+      {{ successMessage }}
+    </p>
+  
+    <div class="empty" *ngIf="!isLoading && tickets.length === 0">
+      No tickets found.
+    </div>
+  
+    <div class="table-wrapper" *ngIf="tickets.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Description</th>
+            <th>Summary</th>
+            <th>Status</th>
+            <th>Resolution</th>
+            <th>Tracking</th>
+            <th>Save</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let ticket of tickets">
+            <td>
+              <strong>{{ ticket.fullName }}</strong>
+              <br />
+              <span>{{ ticket.email }}</span>
+              <br />
+              <small>{{ ticket.createdAt | date:'short' }}</small>
+            </td>
+  
+            <td class="description">
+              {{ ticket.description }}
+            </td>
+  
+            <td class="description">
+              {{ ticket.aiSummary || 'No summary' }}
+            </td>
+  
+            <td>
+              <select [(ngModel)]="ticket.status">
+                <option *ngFor="let status of statuses" [value]="status">
+                  {{ status }}
+                </option>
+              </select>
+            </td>
+  
+            <td>
+              <textarea
+                [(ngModel)]="ticket.resolutionText"
+                placeholder="Write resolution"
+                rows="4"
+              ></textarea>
+            </td>
+  
+            <td>
+              <a [routerLink]="['/tickets', ticket.id]">
+                View
+              </a>
+            </td>
+  
+            <td>
+              <button type="button" (click)="saveTicket(ticket)">
+                Save
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

@@ -1,0 +1,33 @@
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    border-bottom: 1px solid #ddd;
+    font-family: Arial, sans-serif;
+    background: #fff;
+  }
+  
+  .logo {
+    font-weight: bold;
+    text-decoration: none;
+    color: inherit;
+  }
+  
+  nav {
+    display: flex;
+    gap: 16px;
+  }
+  
+  nav a {
+    text-decoration: none;
+    color: #333;
+  }
+  
+  nav a:hover {
+    text-decoration: underline;
+  }
+  
+  main {
+    min-height: calc(100vh - 60px);
+  }

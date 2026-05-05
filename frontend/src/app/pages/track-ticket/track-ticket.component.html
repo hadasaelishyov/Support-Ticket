@@ -1,0 +1,26 @@
+<div class="page">
+    <div class="card">
+      <h1>Track Ticket</h1>
+  
+      <p class="subtitle">
+        Enter your ticket ID to view the ticket details and current status.
+      </p>
+  
+      <label>
+        Ticket ID
+        <input
+          type="text"
+          [(ngModel)]="ticketId"
+          placeholder="Enter ticket GUID"
+        />
+      </label>
+  
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+  
+      <button type="button" (click)="trackTicket()">
+        Track ticket
+      </button>
+    </div>
+  </div>

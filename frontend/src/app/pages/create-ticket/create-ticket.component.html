@@ -1,0 +1,80 @@
+<div class="page">
+    <div class="card">
+      <h1>Create Support Ticket</h1>
+  
+      <p class="subtitle">
+        Fill in the details below and we will open a support ticket for you.
+      </p>
+  
+      <form (ngSubmit)="submit()">
+        <label>
+          Full name *
+          <input
+            type="text"
+            name="fullName"
+            [(ngModel)]="fullName"
+            placeholder="Enter your full name"
+          />
+        </label>
+  
+        <label>
+          Email *
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+          />
+        </label>
+  
+        <label>
+          Issue description *
+          <textarea
+            name="description"
+            [(ngModel)]="description"
+            placeholder="Describe the issue"
+            rows="5"
+          ></textarea>
+        </label>
+  
+        <label>
+          Image
+          <input
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            (change)="onImageSelected($event)"
+          />
+        </label>
+  
+        <p class="file-name" *ngIf="selectedImage">
+          Selected file: {{ selectedImage.name }}
+        </p>
+  
+        <p class="error" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </p>
+  
+        <button type="submit" [disabled]="isSubmitting">
+          {{ isSubmitting ? 'Creating...' : 'Create Ticket' }}
+        </button>
+      </form>
+    </div>
+  
+    <div class="success-card" *ngIf="createdTicket">
+      <h2>Ticket created successfully!</h2>
+  
+      <p>
+        Your ticket ID:
+        <strong>{{ createdTicket.id }}</strong>
+      </p>
+  
+      <p>
+        Status:
+        <strong>{{ createdTicket.status }}</strong>
+      </p>
+  
+      <a [routerLink]="['/tickets', createdTicket.id]">
+        Track your ticket
+      </a>
+    </div>
+  </div>

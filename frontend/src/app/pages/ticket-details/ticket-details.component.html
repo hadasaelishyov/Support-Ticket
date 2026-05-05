@@ -1,0 +1,60 @@
+<div class="page">
+    <a routerLink="/create-ticket">Back to create ticket</a>
+  
+    <div class="card">
+      <h1>Ticket Details</h1>
+  
+      <p *ngIf="isLoading">Loading...</p>
+  
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+  
+      <div *ngIf="ticket">
+        <div class="row">
+          <strong>Ticket ID:</strong>
+          <span>{{ ticket.id }}</span>
+        </div>
+  
+        <div class="row">
+          <strong>Full name:</strong>
+          <span>{{ ticket.fullName }}</span>
+        </div>
+  
+        <div class="row">
+          <strong>Email:</strong>
+          <span>{{ ticket.email }}</span>
+        </div>
+  
+        <div class="row">
+          <strong>Status:</strong>
+          <span class="status">{{ ticket.status }}</span>
+        </div>
+  
+        <div class="section">
+          <h3>Description</h3>
+          <p>{{ ticket.description }}</p>
+        </div>
+  
+        <div class="section" *ngIf="ticket.aiSummary">
+          <h3>AI Summary</h3>
+          <p>{{ ticket.aiSummary }}</p>
+        </div>
+  
+        <div class="section" *ngIf="ticket.resolutionText">
+          <h3>Resolution</h3>
+          <p>{{ ticket.resolutionText }}</p>
+        </div>
+  
+        <div class="section" *ngIf="getImageUrl()">
+          <h3>Attached image</h3>
+          <img [src]="getImageUrl()" alt="Ticket image" />
+        </div>
+  
+        <div class="dates">
+          <p>Created at: {{ ticket.createdAt | date:'short' }}</p>
+          <p>Updated at: {{ ticket.updatedAt | date:'short' }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
